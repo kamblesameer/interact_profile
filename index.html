@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sameer Kamble interactive CV</title>
+<meta name="claude:search" content="An interactive 3D CV for a senior program and delivery leader. Visitors scroll through a 3D path of career stations, click a station for detail, jump along a dated timeline rail, and read an AI-enabled delivery section, case cards, skills and a recruiter FAQ. The owner can edit all text in a built-in editor. Black and white with blue for career and violet for AI. Also called a digital resume or portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#111,#f2f2f2);--grey:light-dark(#eeeeec,#1d1d1c);--acc:light-dark(#1d4ed8,#7aa2ff);--ai:light-dark(#6d28d9,#b69cff);--aibg:light-dark(#f3eeff,#1c1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{border-top:4px solid var(--line);padding:44px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.todo{color:var(--mute);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--ink);color:var(--bg);font-size:14px;padding:8px 0}
+.draft a{color:inherit;font-weight:700}
+</style>
+<div class="draft"><div class="wrap">Sameer Kamble · Interactive CV<span class="hm"> · Scroll to walk the 3D career path</span> · <a href="#ai">AI work</a> · <a href="#plain">Plain view</a> · <button id="editbtn" hidden>Edit text</button></div></div>
+
+<style>
+#track{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 38%;background:var(--bg)}
+#world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.floor{position:absolute;left:50%;top:62%;width:2400px;height:16000px;margin-left:-1200px;transform-origin:50% 0;transform:rotateX(-90deg);
+ background:repeating-linear-gradient(90deg,transparent 0 119px,light-dark(#d8d8d4,#2a2a28) 119px 120px),repeating-linear-gradient(0deg,transparent 0 119px,light-dark(#d8d8d4,#2a2a28) 119px 120px)}
+.path{position:absolute;left:50%;top:0;width:10px;height:100%;margin-left:-5px;background:var(--acc)}
+.st{position:absolute;left:50%;top:46%;width:min(440px,80vw);transform-style:preserve-3d}
+.post{position:absolute;left:0;top:50%;width:6px;height:40vh;background:var(--line);transform:translateX(-50%)}
+.panel{display:block;width:100%;text-align:left;background:var(--bg);border:3px solid var(--line);padding:22px 24px;transform:translate(-50%,-50%)}
+button.panel:hover{border-color:var(--acc)}
+.panel small{display:block;color:var(--acc);font-weight:700;margin-bottom:6px}
+.panel h3{font-size:clamp(24px,3.4vw,34px)}
+.panel p{margin:8px 0 0;color:var(--mute)}
+.panel ul{margin:12px 0 0;padding:0;list-style:none}
+.panel li{border-top:1px solid var(--line);padding:6px 0;font-weight:600}
+.panel li::after{content:" →";color:var(--acc)}
+.st.ai .panel{background:var(--aibg);border-color:var(--ai)}
+.st.ai .panel small,.st.ai .panel li::after{color:var(--ai)}
+.intro h1{font-size:clamp(38px,6vw,60px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{border:2px solid var(--line);padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.chips span[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips span.aic{border-color:var(--ai);color:var(--ai)}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;color:var(--mute)}
+#rail{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;border-top:3px solid var(--line);z-index:2;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+#rail button{flex:none;background:none;border:0;padding:16px 14px 6px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute);position:relative;white-space:nowrap}
+#rail button::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-7px;width:15px;height:15px;background:var(--bg);border:3px solid var(--line)}
+#rail button[aria-current=true]{color:var(--ink)}
+#rail button[aria-current=true]::before{background:var(--acc);border-color:var(--acc)}
+#rail button.ai::before{border-color:var(--ai)}
+#rail button.ai[aria-current=true]::before{background:var(--ai)}
+@media(max-width:700px){#rail button{font-size:12px;padding:16px 8px 6px}#rail button span{display:none}}
+#cc{position:fixed;z-index:8;background:var(--bg);border:2px solid var(--line);padding:14px 16px;width:410px;max-width:92vw;display:none;box-shadow:0 12px 30px rgb(0 0 0/.18);pointer-events:none}
+#cc h4{margin:0;font-size:16px;font-stretch:112%}#cc p{margin:2px 0 0;color:var(--mute);font-size:13px}
+#cc svg{width:100%;display:block;margin-top:6px;color:var(--ink)}
+</style>
+<style>
+.hm{}
+.mdeck{display:none}
+#mrail{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+#mrail button{flex:none;min-height:40px;padding:0 12px;border:2px solid var(--line);background:none;font-weight:700;font-size:14px}
+#mrail button[aria-current=true]{background:var(--ink);color:var(--bg)}
+#mrail button.ai{border-color:var(--ai);color:var(--ai)}#mrail button.ai[aria-current=true]{background:var(--ai);color:#fff}
+#deck{display:flex;align-items:flex-start;gap:12px;overflow-y:hidden;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none}
+.dc{flex:0 0 88%;scroll-snap-align:center;border:3px solid var(--line);padding:20px;background:var(--bg)}
+.dc.ai{border-color:var(--ai);background:var(--aibg)}
+.dc .panel{transform:none;border:0;padding:0;background:none}
+.dc small{display:block;color:var(--acc);font-weight:700;margin-bottom:6px}.dc.ai small{color:var(--ai)}
+.dc h3{font-size:26px}.dc>p{margin:8px 0 0;color:var(--mute)}
+.dc ul{margin:12px 0 0;padding-left:18px}.dc li{margin:5px 0}
+.dc .cb{display:block;width:100%;text-align:left;min-height:44px;margin-top:10px;padding:8px 12px;border:2px solid var(--line);background:none;font-weight:700}
+.dc .cb::after{content:" →";color:var(--acc)}
+.chipz{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chipz span{border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600}
+.mnav{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 0}
+.mnav button{min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--line);background:none;font-weight:700}
+#mpos{color:var(--mute);font-size:14px}
+@media(max-width:760px){#track{display:none}.mdeck{display:block;padding-bottom:28px}.hm{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}.stats b{font-size:40px!important}.stats span{font-size:14px}
+ section{padding:32px 0}h2{font-size:26px}}
+</style>
+<section class="mdeck" id="mdeck" aria-label="Career, latest first"><nav id="mrail" aria-label="Career timeline, latest first"></nav><div id="deck"></div><div class="mnav"><button id="mprev" aria-label="Previous">‹ Prev</button><span id="mpos"></span><button id="mnext" aria-label="Next">Next ›</button></div></section>
+<div id="track">
+  <div id="stage">
+    <div id="world"></div>
+    <nav id="rail" aria-label="Career timeline, latest first"></nav>
+    <p class="hint" id="hint">Scroll to walk the path · click a station for detail</p>
+  </div>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.box{background:var(--bg);border:3px solid var(--line);max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:26px}
+.box h3{font-size:28px;margin-bottom:14px}
+.x{float:right;min-height:44px;min-width:44px;border:2px solid var(--line);background:none;font-weight:800}
+dl{margin:0;display:grid;grid-template-columns:8.5em 1fr;gap:10px 16px}
+dt{font-weight:700}dd{margin:0}
+@media(max-width:480px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box"><button class="x" data-close aria-label="Close">✕</button><div id="boxc"></div></div></div>
+
+<style>
+#ai{background:var(--aibg);border-top-color:var(--ai)}
+#ai h2{color:var(--ai)}
+#ai .lead{font-size:18px;max-width:70ch;margin:-6px 0 22px}
+.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.aicard{background:var(--bg);border:2px solid var(--ai);padding:22px}
+.aicard small{color:var(--ai);font-weight:700}
+.aicard h3{font-size:21px;margin:6px 0 10px}
+.aicard p{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{border:1px solid var(--ai);padding:4px 10px;font-size:14px;font-weight:600}
+</style>
+<section id="ai"><div class="wrap">
+  <h2 id="aih"></h2>
+  <p class="lead" id="aii"></p>
+  <div class="aigrid" id="aig"></div>
+  <div class="tools" id="ait"></div>
+</div></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.stats b{display:block;font-size:clamp(44px,6vw,68px);font-stretch:112%;font-weight:800;line-height:1;color:var(--acc)}
+.stats span{font-weight:600}
+.bars{display:grid;gap:8px;margin-top:36px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
+.bar b{font-size:15px}.bar small{display:block;color:var(--mute);font-weight:400}
+.lane{position:relative;height:26px;background:var(--grey)}
+.lane i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.lane i.now{background:var(--acc)}
+.dz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px}
+#glance{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}}
+:root[data-theme=dark] #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}
+#dsvg{width:100%;max-width:640px;display:block;margin:auto;overflow:visible;color:var(--ink)}
+#dsvg path.top{stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:transform .15s}
+#dsvg path.top:hover,#dsvg path.top.hl{transform:translateY(-6px)}
+#dsvg path.side{filter:brightness(.6);stroke:none;cursor:default}
+.dorg{font-size:clamp(22px,3vw,30px);font-stretch:112%;font-weight:800}
+.dleg{list-style:none;margin:14px 0 0;padding:0}
+.dleg li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.dleg i{width:18px;height:18px;border-radius:4px}
+.dleg b{font-variant-numeric:tabular-nums}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.picker button{min-height:40px;padding:0 12px;border:2px solid var(--line);background:none;font-weight:700;font-size:14px}
+.picker .play{background:var(--ai);border-color:var(--ai);color:#fff}.picker .play[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.picker button[data-j][aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{cursor:pointer}.bar.sel b{color:var(--acc)}.bar.sel .lane{outline:2px solid var(--acc)}
+#dtip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:14px;font-weight:600;display:none;z-index:8}
+@media(max-width:760px){.dz{grid-template-columns:1fr}#dsvg .lab{display:none}}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-left:calc(13em + 12px)}
+@media(max-width:600px){.bar{grid-template-columns:1fr;gap:2px}.axis{margin-left:0}}
+</style>
+<style>
+.vt{display:inline-flex;border:2px solid var(--line);margin:36px 0 18px}
+.vt button{min-height:42px;padding:0 16px;border:0;background:none;font-weight:700;font-size:14px}
+.vt button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rt{font-size:20px}.rs{margin:4px 0 0;color:var(--mute);font-size:14px}
+.rplay{min-height:42px;padding:0 16px;border:2px solid var(--line);background:none;font-weight:700;font-size:14px}
+.rplay[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rleg{list-style:none;margin:16px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:600}
+.rleg li{display:flex;align-items:center;gap:6px}.rleg i{width:12px;height:12px;border-radius:3px}
+.rchart{position:relative;border:1px solid light-dark(#d9d9d6,#333)}
+#rsvg{display:block;width:100%;height:300px}
+#rsvg .band{transition:opacity .2s}
+.rcols{position:absolute;inset:0;display:grid}
+.rcols button{border:0;background:none;padding:0;cursor:pointer;border-right:1px solid rgb(255 255 255/.35)}
+.rcols button:last-child{border-right:0}
+.rcols button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.raxis{display:grid;margin-top:8px}
+.raxis div{padding:0 4px;text-align:center;font-size:13px;line-height:1.25}
+.raxis b{display:block;font-size:13px}.raxis span{color:var(--mute);font-size:12px}
+.raxis div.on b{color:var(--acc)}
+.rpanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:22px;padding:22px;background:var(--grey)}
+.rpanel h4{margin:0;font-size:22px;font-stretch:112%}.rpanel .sub{margin:2px 0 14px;color:var(--mute)}
+.srow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.srow .tr{height:12px;background:light-dark(#fff,#0e0e0e);border-radius:0 4px 4px 0}.srow .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.srow b{text-align:right;font-variant-numeric:tabular-nums}
+.rpanel .chipz span{background:var(--bg)}
+@media(max-width:760px){#rsvg{height:230px}.rpanel{grid-template-columns:1fr;padding:16px;gap:16px}.srow{grid-template-columns:minmax(0,1fr) 34% 2.6em}.raxis span{display:none}.raxis div{font-size:11.5px}.raxis b{font-size:12px}}
+</style>
+<section class="wrap" id="glance">
+  <h2 id="gh"></h2>
+  <div class="stats" id="stats"></div>
+  <div class="vt" role="tablist" aria-label="Chart view"><button role="tab" id="vt-r" aria-selected="true">Skill river</button><button role="tab" id="vt-c" aria-selected="false">Classic view</button></div>
+  <div id="river">
+    <div class="rhead"><div><h3 class="rt">How my skill mix changed, role by role</h3><p class="rs">Each column is one role, oldest to latest. Tap or hover a column.</p></div><button class="rplay" id="rplay" aria-pressed="false">▶ Play</button></div>
+    <ul class="rleg" id="rleg"></ul>
+    <div class="rchart"><svg id="rsvg" role="img" aria-label="Skill mix by role"></svg><div class="rcols" id="rcols" role="group" aria-label="Roles"></div></div>
+    <div class="rpanel" id="rpanel" aria-live="polite"></div>
+  </div>
+  <div id="classic" hidden>
+  <div class="bars" id="bars"></div>
+  <div class="axis"><span>2004</span><span>2010</span><span>2015</span><span>2020</span><span>2026</span></div>
+  <div class="picker" id="picker" role="group" aria-label="Choose an organisation"></div>
+  <div class="dz">
+    <svg id="dsvg" viewBox="-300 -140 600 290" role="img" aria-labelledby="dorg"></svg>
+    <div><div class="dorg" id="dorg"></div><p style="margin:4px 0 0;color:var(--mute)" id="drole"></p><ul class="dleg" id="dleg"></ul><div id="dcl"></div><p style="color:var(--mute);font-size:14px;margin-top:12px" id="dnote"></p></div>
+  </div>
+  </div>
+  <div id="dtip"></div><div id="cc" role="tooltip"></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{border:2px solid var(--line);padding:20px}.card summary{list-style:none;cursor:pointer}.card summary::-webkit-details-marker{display:none}.card:not([open]) summary::after{content:"Tap for detail ↓";display:block;margin-top:8px;font-weight:700;font-size:14px;color:var(--acc)}.card h3{margin-bottom:0!important}.card[open] h3{margin-bottom:12px!important}
+.card small{color:var(--acc);font-weight:700}
+.card h3{font-size:22px;margin:6px 0 12px}
+</style>
+<section class="wrap" id="plain">
+  <h2>Case cards</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.two ul{margin:0;padding:0;list-style:none}.two li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:12px}
+.two li span{color:var(--mute);flex:none}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.skills h3{font-size:18px;border-top:2px solid var(--line);padding-top:10px;margin-bottom:10px}
+.skills ul{margin:0;padding:0;list-style:none}.skills li{padding:3px 0}
+</style>
+<section class="wrap">
+  <div class="two">
+    <div><h2>Education</h2><ul id="edu"></ul></div>
+    <div><h2>Certifications</h2><ul id="certs"></ul></div>
+  </div>
+</section>
+<section class="wrap">
+  <h2>Capabilities</h2>
+  <div class="skills" id="skillgrid"></div>
+  <p style="color:var(--mute);margin-top:20px">Clients: <span id="clients"></span></p>
+</section>
+
+<style>
+.faq details{border:2px solid var(--line);margin-bottom:10px}
+.faq summary{padding:16px 20px;min-height:44px;cursor:pointer;font-weight:800;font-size:18px}
+.faq p{padding:0 20px 16px;margin:0;max-width:75ch}
+footer{background:var(--ink);color:var(--bg);padding:40px 0}
+footer h2{color:var(--bg)}footer p{margin:4px 0}
+</style>
+<section class="wrap faq">
+  <h2>Recruiter questions</h2>
+  <div id="faqs"></div>
+</section>
+<footer><div class="wrap">
+  <h2>Contact</h2>
+  <p>Email: <span id="em"></span></p>
+  <p>LinkedIn: <span id="li"></span></p>
+  <p style="margin-top:16px;opacity:.7">A full ATS-friendly PDF CV is available on request.</p>
+</div></footer>
+
+<style>
+#editbtn{background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline}
+#ed .box{max-width:900px}
+#ed textarea{width:100%;height:55vh;font:14px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row button{min-height:44px;padding:0 16px;border:2px solid var(--line);background:none;font-weight:700}
+.row button.pri{background:var(--ink);color:var(--bg)}
+#edmsg{margin:10px 0 0;font-weight:600}
+</style>
+<div class="ov" id="ed" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="box">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h3 id="edh">Edit your CV text</h3>
+  <p style="margin:0 0 10px">Change any text between quotes, keep the commas and brackets. <b>Apply</b> shows it on this page in your browser only. <b>Copy</b> to paste it to Claude, or into content.json on GitHub, to publish it.</p>
+  <textarea id="edt" spellcheck="true" aria-label="CV content"></textarea>
+  <div class="row"><button class="pri" id="apply">Apply</button><button id="copy">Copy</button><button id="reset">Reset to published</button></div>
+  <p id="edmsg" role="status"></p>
+</div></div>
+
+<script>
+{
+let C=null, PUB=null, view='Program', stations=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=s=>s?esc(s):'<span class="todo">to add</span>';
+const detail=c=>`<dl><dt>Context</dt><dd>${fill(c.ctx)}</dd><dt>My role</dt><dd>${fill(c.role)}</dd><dt>What I did</dt><dd>${fill(c.did)}</dd><dt>Outcome</dt><dd>${fill(c.out)}</dd></dl>`;
+const aiItems=()=>C.ai.showPCC?[C.ai.pcc,...C.ai.items]:C.ai.items;
+const D=1100, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const intro=()=>`<div class="panel intro"><small>${esc(C.introLabel||"Introduction")} · ${esc(C.years)} years · Pune, India</small><h1>${esc(C.name)}</h1><p style="color:var(--ink);font-weight:600">${esc(C.headline)}</p><p>${esc(C.pitch[view])}</p><div class="chips">${Object.keys(C.pitch).map(k=>`<span role="button" tabindex="0" data-v="${esc(k)}" aria-pressed="${k===view}">${esc(k)} view</span>`).join('')}<span role="button" tabindex="0" class="aic" data-go="ai">See AI work →</span></div></div>`;
+
+const build=()=>{
+  const yr=j=>String(Math.floor(j.from)), sh=n=>n.replace(/ (India )?Pvt\. Ltd\.| Solutions| Systems/g,'');
+  stations=[{id:'start',rail:C.introLabel||'Introduction',intro:1},{id:'aiw',rail:'AI work',ai:1,tag:'Now',title:C.ai.title,sum:C.ai.intro,pts:aiItems().map(i=>i.title)},...[...C.jobs].reverse().map(j=>({id:j.id,job:j,rail:sh(j.company),yr:yr(j),tag:j.dates,title:j.company,sum:j.role+' · '+j.summary,pts:j.points,c:j.cases}))];
+  $('track').style.height=(stations.length*80+60)+'vh';
+  $('world').innerHTML='<div class="floor"><div class="path"></div></div>'+stations.map((s,i)=>{
+    const x=i===0||innerWidth<700?0:(i%2?-1:1)*Math.min(260,innerWidth*.16);
+    const list=(s.c&&s.c.length?s.c.map(k=>C.cases[k].title):(s.pts||[]).slice(0,s.ai?3:2));
+    const body=s.intro?intro():`<button class="panel" data-s="${i}"><small>${esc(s.tag)}</small><h3>${esc(s.title)}</h3><p>${esc(s.sum)}</p><ul>${list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></button>`;
+    return `<div class="st${s.ai?' ai':''}" id="st-${esc(s.id)}" style="transform:translate3d(${x}px,0,${-i*D}px)"><div class="post"></div>${body}</div>`;
+  }).join('');
+  $('rail').innerHTML=stations.map((s,i)=>`<button data-i="${i}" class="${s.ai?'ai':''}" aria-label="${esc((s.yr?s.yr+' ':'')+s.rail)}">${s.yr?`<b>${esc(s.yr)}</b> <span>${esc(s.rail)}</span>`:esc(s.rail)}</button>`).join('');
+  $('aih').textContent=C.ai.title; $('aii').textContent=C.ai.intro;
+  $('aig').innerHTML=aiItems().map(i=>`<div class="aicard"><small>${esc(i.tag)}</small><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>`).join('');
+  $('ait').innerHTML=C.ai.tools.map(t=>`<span>${esc(t)}</span>`).join('');
+  $('gh').textContent=C.years+' years at a glance';
+  $('stats').innerHTML=C.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+  const y0=2004,y1=2027;
+  $('bars').innerHTML=C.jobs.map((j,k)=>`<div class="bar" data-j="${k}" title="Show skills at ${esc(j.company)}"><b>${esc(j.company)}<small>${esc(j.role)} · ${esc(j.dates)}</small></b><div class="lane"><i class="${j.now?'now':''}" style="left:${(j.from-y0)/(y1-y0)*100}%;width:${(j.to-j.from)/(y1-y0)*100}%"></i></div></div>`).join('');
+  $('cards').innerHTML=Object.values(C.cases).map(c=>`<details class="card"${innerWidth>760?' open':''}><summary><small>${esc(c.tag)}</small><h3>${esc(c.title)}</h3></summary>${detail(c)}</details>`).join('');
+  mbuild();
+  rbuild();
+  $('edu').innerHTML=C.education.map(e=>`<li>${esc(e[0])}<span>${esc(e[1])}</span></li>`).join('');
+  $('certs').innerHTML=C.certs.map(e=>`<li>${esc(e[0])}<span>${e[1]?esc(e[1]):''}</span></li>`).join('');
+  $('skillgrid').innerHTML=C.skills.map(s=>`<div><h3>${esc(s.h)}</h3><ul>${s.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('clients').textContent=C.clients;
+  $('faqs').innerHTML=C.faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+  $('em').innerHTML=fill(C.contact.email); $('li').innerHTML=/^https:\/\//.test(C.contact.linkedin||'')?`<a href="${esc(C.contact.linkedin)}" style="color:inherit">${esc(C.contact.linkedin.replace(/^https:\/\/(www\.)?/,''))}</a>`:fill(C.contact.linkedin);
+  $('picker').innerHTML=`<button id="play" class="play" aria-pressed="false">▶ Play my career</button>`+C.jobs.map((j,k)=>`<button data-j="${k}">${esc(j.company.replace(/ (India )?Pvt\. Ltd\.| Solutions| Systems/g,''))}</button>`).join('');
+  if(!(sel<C.jobs.length))sel=C.jobs.length-1;cur=null;
+  donut();
+  frame();
+};
+let sel=99, cur=null, tw=0, play=0;
+const col=i=>`var(--s${i+1})`;
+const K=.55,R=150,r=84,H=32;
+const pt=(rad,a,dy)=>[(rad*Math.sin(a)).toFixed(1),(-rad*K*Math.cos(a)+dy).toFixed(1)];
+const arc=(a0,a1,dy)=>{const L=a1-a0>Math.PI?1:0,[x1,y1]=pt(R,a0,dy),[x2,y2]=pt(R,a1,dy),[x3,y3]=pt(r,a1,dy),[x4,y4]=pt(r,a0,dy);return `M${x1} ${y1}A${R} ${R*K} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r*K} 0 ${L} 0 ${x4} ${y4}Z`};
+const vec=j=>C.skillAreas.map(n=>{const f=(j.skills||[]).find(x=>x[0]===n);return f?f[1]:0});
+const draw=v=>{
+  const tot=v.reduce((t,x)=>t+x,0)||1;let a=0;
+  const segs=v.map((p,i)=>{const a0=a;a+=p/tot*2*Math.PI;return {i,p,a0,a1:a}}).filter(s=>s.p>0.2);
+  let side='';for(let d=H;d>0;d-=2)side+=segs.map(s=>`<path class="side" d="${arc(s.a0,s.a1,d)}" fill="${col(s.i)}"/>`).join('');
+  const top=segs.map(s=>`<path class="top" data-i="${s.i}" d="${arc(s.a0,s.a1,0)}" fill="${col(s.i)}"/><path d="${arc(s.a0,s.a1,0)}" fill="url(#gloss)" pointer-events="none"/>`).join('');
+  const lab=segs.filter(s=>s.p>=3).map(s=>{const m=(s.a0+s.a1)/2,sd=Math.sin(m)>=0?1:-1;const[x,y]=pt(R,m,Math.cos(m)<0?H/2:0);return {s,sd,x:+x,y:+y,ty:+y*1.35}});
+  [1,-1].forEach(sd=>{const g=lab.filter(l=>l.sd===sd).sort((p,q)=>p.ty-q.ty);for(let k=1;k<g.length;k++)if(g[k].ty-g[k-1].ty<30)g[k].ty=g[k-1].ty+30});
+  const short=C.skillShort||C.skillAreas;
+  const labs=lab.map(l=>{const lx=l.sd*(R+30);return `<g class="lab"><polyline points="${l.x},${l.y} ${l.sd*(R+14)},${l.ty} ${lx},${l.ty}" fill="none" stroke="var(--mute)" stroke-width="1"/><circle cx="${l.x}" cy="${l.y}" r="2.5" fill="var(--ink)"/><text x="${lx+l.sd*4}" y="${l.ty-3}" text-anchor="${l.sd>0?'start':'end'}" font-size="17" font-weight="800" fill="currentColor">${Math.round(l.s.p)}%</text><text x="${lx+l.sd*4}" y="${l.ty+12}" text-anchor="${l.sd>0?'start':'end'}" font-size="11.5" fill="currentColor">${esc(short[l.s.i])}</text></g>`}).join('');
+  $('dsvg').setAttribute('viewBox',innerWidth<760?'-165 -95 330 200':'-300 -140 600 290');$('dsvg').innerHTML=`<defs><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><ellipse cx="0" cy="${H+18}" rx="${R+6}" ry="${R*K*.55}" fill="#000" opacity=".08"/>`+side+top+labs;
+};
+const donut=()=>{
+  const j=C.jobs[sel], to=vec(j), from=cur||to.map(()=>0);
+  cancelAnimationFrame(tw);
+  if(reduce){cur=to;draw(to)}else{const t0=performance.now();const step=t=>{const q=Math.min(1,(t-t0)/650),e=1-Math.pow(1-q,3);cur=from.map((f,i)=>f+(to[i]-f)*e);draw(cur);if(q<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)}
+  $('dorg').textContent=j.company; $('drole').textContent=j.role+' · '+j.dates;
+  $('dleg').innerHTML=C.skillAreas.map((n,i)=>[n,i,to[i]]).filter(x=>x[2]>0).map(x=>`<li data-i="${x[1]}"><i style="background:${col(x[1])}"></i><span>${esc(x[0])}</span><b>${x[2]}%</b></li>`).join('');
+  $('dnote').textContent=C.skillNote||'';
+  $('dcl').innerHTML=(j.clients||[]).length?`<p style="margin:14px 0 0;font-weight:700">Clients</p><div class="chipz">${j.clients.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
+  document.querySelectorAll('#picker [data-j]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===sel));
+  document.querySelectorAll('.bar').forEach(b=>b.classList.toggle('sel',+b.dataset.j===sel));
+};
+const stop=()=>{clearInterval(play);play=0;$('play').textContent='▶ Play my career';$('play').setAttribute('aria-pressed','false')};
+const pick=e=>{if(e.target.closest('#play'))return;const b=e.target.closest('[data-j]');if(b){stop();sel=+b.dataset.j;donut();if(b.classList.contains('bar'))document.querySelector('.dz').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}};
+$('picker').addEventListener('click',pick);$('bars').addEventListener('click',pick);
+$('picker').addEventListener('click',e=>{if(!e.target.closest('#play'))return;if(play){stop();return}
+  sel=0;donut();$('play').textContent='❚❚ Pause';$('play').setAttribute('aria-pressed','true');
+  play=setInterval(()=>{if(sel>=C.jobs.length-1){stop();return}sel++;donut()},1900)});
+$('dsvg').addEventListener('mousemove',e=>{const p=e.target.closest('.top'),t=$('dtip');if(!p){t.style.display='none';return}const i=+p.dataset.i;t.textContent=C.skillAreas[i]+': '+Math.round(cur[i])+'%';t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'});
+$('dsvg').addEventListener('mouseleave',()=>$('dtip').style.display='none');
+$('dleg').addEventListener('mouseover',e=>{const l=e.target.closest('li');document.querySelectorAll('#dsvg .top').forEach(p=>p.classList.toggle('hl',!!l&&p.dataset.i===l.dataset.i))});
+$('dleg').addEventListener('mouseleave',()=>document.querySelectorAll('#dsvg .top').forEach(p=>p.classList.remove('hl')));
+
+const frame=()=>{
+  if(!C)return;
+  const t=$('track'), r=t.getBoundingClientRect(), span=r.height-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/span)), z=p*(stations.length-1)*D;
+  $('world').style.transform=`translateZ(${z}px)`;
+  let cur=-1;
+  stations.forEach((s,i)=>{const el=$('st-'+s.id);if(!el)return;const d=i*D-z;el.style.opacity=d<-250?0:Math.max(0,Math.min(1,1-(d-D*1.6)/D));el.style.pointerEvents=Math.abs(d)<D*.6?'auto':'none';if(cur<0&&d>-150)cur=i;});
+  document.querySelectorAll('#rail button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+  $('hint').style.opacity=p>.05?0:1;
+};
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+addEventListener('resize',frame);
+const goto=i=>{const t=$('track'),span=t.offsetHeight-innerHeight;scrollTo({top:t.offsetTop+span*i/(stations.length-1),behavior:reduce?'auto':'smooth'})};
+
+let rsel=-1, rplay=0, rprev=-1;
+const ORDER=[2,3,5,4,1,0,6];
+const rmix=j=>C.skillAreas.map(n=>{const f=(j.skills||[]).find(x=>x[0]===n);return f?f[1]:0});
+const rbuild=()=>{
+  const J=C.jobs, n=J.length; if(rsel<0||rsel>=n)rsel=n-1;
+  $('rleg').innerHTML=ORDER.slice().reverse().map(i=>`<li><i style="background:var(--s${i+1})"></i>${esc(C.skillAreas[i])}</li>`).join('');
+  const sh=t=>t.replace(/ (India )?Pvt\. Ltd\.| Solutions| Systems/g,'');
+  $('rcols').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  $('rcols').innerHTML=J.map((j,k)=>`<button data-r="${k}" aria-label="${esc(j.company)}, ${esc(j.dates)}"></button>`).join('');
+  let ax=document.querySelector('.raxis'); if(!ax){ax=document.createElement('div');ax.className='raxis';$('rcols').parentNode.after(ax)}
+  ax.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  ax.innerHTML=J.map(j=>`<div><b>${esc(sh(j.company))}</b><span>${esc(String(Math.floor(j.from)))}–${j.now?'now':esc(String(Math.floor(j.to)))}</span></div>`).join('');
+  rdraw(); rshow(rsel);
+};
+const rdraw=()=>{
+  const svg=$('rsvg'), W=svg.clientWidth||800, H=svg.clientHeight||300, J=C.jobs, n=J.length, w=W/n;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const M=J.map(rmix), tot=M.map(m=>m.reduce((a,b)=>a+b,0)||1);
+  const cum=M.map((m,k)=>{let acc=0;const o={};ORDER.forEach(i=>{const v=m[i]/tot[k];o[i]=[acc,acc+v];acc+=v});return o});
+  const xs=k=>[k===0?0:k*w+w*.22,k===n-1?W:k*w+w*.78];
+  const edge=(i,e)=>{let d='';for(let k=0;k<n;k++){const y=H-cum[k][i][e]*H,[a,b]=xs(k);if(k===0)d+=`M${a} ${y}`;else{const[pa]=xs(k-1),px=xs(k-1)[1],py=H-cum[k-1][i][e]*H,mx=(px+a)/2;d+=`C${mx} ${py} ${mx} ${y} ${a} ${y}`}d+=`L${b} ${y}`}return d};
+  const back=(i,e)=>{let d='';for(let k=n-1;k>=0;k--){const y=H-cum[k][i][e]*H,[a,b]=xs(k);if(k===n-1)d+=`L${b} ${y}`;else{const nx=xs(k+1)[0],ny=H-cum[k+1][i][e]*H,mx=(b+nx)/2;d+=`C${mx} ${ny} ${mx} ${y} ${b} ${y}`}d+=`L${a} ${y}`}return d+'Z'};
+  let g='';ORDER.forEach(i=>{if(M.every(m=>!m[i]))return;g+=`<path class="band" data-b="${i}" d="${edge(i,1)}${back(i,0)}" fill="var(--s${i+1})" stroke="var(--bg)" stroke-width="1"/>`});
+  const dim=J.map((_,k)=>`<rect class="dim" data-k="${k}" x="${k*w}" y="0" width="${w}" height="${H}" fill="var(--bg)" opacity="0"/>`).join('');
+  const lab=J.map((_,k)=>{const m=M[k];let best=-1,bv=0;m.forEach((v,i)=>{if(v>bv){bv=v;best=i}});const[y0,y1]=cum[k][best];const y=H-(y0+y1)/2*H;return w>70?`<text x="${k*w+w/2}" y="${y+5}" text-anchor="middle" font-size="${W<500?11:13}" font-weight="800" fill="#fff" pointer-events="none">${Math.round(bv)}%</text>`:''}).join('');
+  svg.innerHTML=g+dim+lab;
+};
+const rshow=k=>{
+  rsel=k; const j=C.jobs[k], m=rmix(j);
+  document.querySelectorAll('#rsvg .dim').forEach(r=>r.setAttribute('opacity',+r.dataset.k===k?0:.38));
+  document.querySelectorAll('.raxis div').forEach((d,i)=>d.classList.toggle('on',i===k));
+  document.querySelectorAll('#rcols button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  const rows=ORDER.slice().reverse().filter(i=>m[i]>0).sort((a,b)=>m[b]-m[a]).map(i=>`<div class="srow"><span>${esc(C.skillAreas[i])}</span><div class="tr"><i style="width:${m[i]}%;background:var(--s${i+1})"></i></div><b>${m[i]}%</b></div>`).join('');
+  const cl=(j.clients||[]).length?`<div class="chipz">${j.clients.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'<p style="margin:8px 0 0;color:var(--mute)">No named clients for this role.</p>';
+  $('rpanel').innerHTML=`<div><h4>${esc(j.company)}</h4><p class="sub">${esc(j.role)} · ${esc(j.dates)}</p>${rows}<p style="margin:12px 0 0;color:var(--mute);font-size:13px">${esc(C.skillNote||'')}</p></div><div><h4 style="font-size:17px">Clients</h4>${cl}<h4 style="font-size:17px;margin-top:18px">Highlights</h4><ul style="margin:8px 0 0;padding-left:18px;font-size:15px">${(j.points||[]).slice(0,3).map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ul></div>`;
+};
+const rstop=()=>{clearInterval(rplay);rplay=0;$('rplay').textContent='▶ Play';$('rplay').setAttribute('aria-pressed','false')};
+$('rcols').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rstop();rprev=+b.dataset.r;rshow(rprev)}});
+$('rcols').addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b&&matchMedia('(hover:hover)').matches)rshow(+b.dataset.r)});
+$('rcols').addEventListener('mouseleave',()=>{if(rprev>=0&&!rplay)rshow(rprev)});
+$('rcols').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const k=Math.max(0,Math.min(C.jobs.length-1,rsel+(e.key==='ArrowRight'?1:-1)));rprev=k;rshow(k);$('rcols').children[k].focus()});
+$('rplay').addEventListener('click',()=>{if(rplay){rstop();return}rshow(0);$('rplay').textContent='❚❚ Pause';$('rplay').setAttribute('aria-pressed','true');rplay=setInterval(()=>{if(rsel>=C.jobs.length-1){rstop();rprev=rsel;return}rshow(rsel+1)},1800)});
+let rro=new ResizeObserver(()=>{if(C){rdraw();rshow(rsel)}});rro.observe($('rsvg'));
+const vt=r=>{$('river').hidden=!r;$('classic').hidden=r;$('vt-r').setAttribute('aria-selected',r);$('vt-c').setAttribute('aria-selected',!r);if(!r){donut()}else{rdraw();rshow(rsel)}};
+$('vt-r').addEventListener('click',()=>vt(true));$('vt-c').addEventListener('click',()=>vt(false));
+const mbuild=()=>{
+  $('mrail').innerHTML=stations.map((s,i)=>`<button data-m="${i}" class="${s.ai?'ai':''}">${esc(s.intro?'Intro':s.ai?'AI work':s.yr+' '+s.rail)}</button>`).join('');
+  $('deck').innerHTML=stations.map((s,i)=>{
+    if(s.intro)return `<div class="dc">${intro()}</div>`;
+    const cs=(s.c||[]).map(k=>`<button class="cb" data-case="${esc(k)}">${esc(C.cases[k].title)}</button>`).join('');
+    const pts=s.ai?aiItems().map(a=>`<li><b>${esc(a.title)}</b></li>`).join(''):s.pts.map(t=>`<li>${esc(t)}</li>`).join('');
+    const cl=s.job&&(s.job.clients||[]).length?`<div class="chipz">${s.job.clients.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
+    return `<div class="dc${s.ai?' ai':''}"><small>${esc(s.tag)}</small><h3>${esc(s.title)}</h3><p>${esc(s.sum)}</p><ul>${pts}</ul>${cl}${cs}${s.ai?'<button class="cb" data-go="ai">Read the AI work</button>':''}</div>`}).join('');
+  mpos();
+};
+const mi=()=>{const d=$('deck'),w=d.firstElementChild?d.firstElementChild.offsetWidth+12:1;return Math.round(d.scrollLeft/w)};
+const mpos=()=>{const i=mi();$('mpos').textContent=(i+1)+' of '+stations.length;document.querySelectorAll('#mrail button').forEach((b,k)=>{b.setAttribute('aria-current',k===i);if(k===i)$('mrail').scrollTo({left:b.offsetLeft-16,behavior:reduce?'auto':'smooth'})});const c=$('deck').children[i];if(c)$('deck').style.height=(c.offsetHeight+12)+'px'};
+const mgo=i=>{const c=$('deck').children[Math.max(0,Math.min(stations.length-1,i))];if(c)$('deck').scrollTo({left:c.offsetLeft-16,behavior:reduce?'auto':'smooth'})};
+let mt=0;$('deck').addEventListener('scroll',()=>{clearTimeout(mt);mt=setTimeout(mpos,80)},{passive:true});
+$('mrail').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mgo(+b.dataset.m)});
+$('mprev').addEventListener('click',()=>mgo(mi()-1));$('mnext').addEventListener('click',()=>mgo(mi()+1));
+$('deck').addEventListener('click',e=>{
+  const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;document.querySelectorAll('.intro').forEach(el=>el.outerHTML=intro());return}
+  if(e.target.closest('[data-go]')){$('ai').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  const b=e.target.closest('[data-case]');if(b){const c=C.cases[b.dataset.case];$('boxc').innerHTML=`<small style="color:var(--acc);font-weight:700">${esc(c.tag)}</small><h3>${esc(c.title)}</h3>${detail(c)}`;$('ov').classList.add('on');$('ov').querySelector('.x').focus()}
+});
+$('deck').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-v],[data-go]')){e.preventDefault();e.target.click()}});
+let wasWide=innerWidth>760;addEventListener('resize',()=>{const w=innerWidth>760;if(w!==wasWide){wasWide=w;if(C)build()}});
+const open=i=>{const s=stations[i];
+  let h=`<small style="color:var(--${s.ai?'ai':'acc'});font-weight:700">${esc(s.tag)}</small><h3>${esc(s.title)}</h3><p>${esc(s.sum)}</p>`;
+  if(s.ai)h+=aiItems().map(a=>`<h3 style="font-size:20px;margin:20px 0 8px;border-top:2px solid var(--ai);padding-top:12px">${esc(a.title)}</h3><p>${esc(a.text)}</p>`).join('');
+  else{h+=`<ul style="padding-left:20px">${s.pts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul>`;
+    h+=(s.c||[]).map(k=>`<h3 style="font-size:20px;margin:22px 0 10px;border-top:2px solid var(--line);padding-top:12px">${esc(C.cases[k].title)}</h3>${detail(C.cases[k])}`).join('');}
+  $('boxc').innerHTML=h;$('ov').classList.add('on');$('ov').querySelector('.x').focus()};
+
+$('rail').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)goto(+b.dataset.i)});
+$('world').addEventListener('click',e=>{
+  const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;document.querySelectorAll('.intro').forEach(el=>el.outerHTML=intro());return}
+  if(e.target.closest('[data-go]')){$('ai').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  const b=e.target.closest('[data-s]');if(b)open(+b.dataset.s);
+});
+$('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-v],[data-go]')){e.preventDefault();e.target.click()}});
+document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')})});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))});
+
+const cc=(j,x,y)=>{const c=$('cc');if(!j){c.style.display='none';return}
+  const L=j.clients||[],n=L.length,W=380,Hh=n>6?290:n>3?220:150,cx=W/2,cy=Hh/2,rx=W/2-62,ry=Hh/2-20;
+  const nodes=L.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1),k=n>6&&i%2?.6:1;return [cx+rx*k*Math.cos(a),cy+ry*k*Math.sin(a),t]});
+  c.innerHTML=`<h4>${esc(j.company)}</h4><p>${esc(j.role)} · ${esc(j.dates)}</p>`+(n?`<svg viewBox="0 0 ${W} ${Hh}" aria-label="Clients">${nodes.map(([x2,y2])=>`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="1.2"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="30" fill="var(--acc)"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${n} client${n>1?'s':''}</text>${nodes.map(([x2,y2,t])=>`<rect x="${x2-(t.length*3.4+10)}" y="${y2-13}" width="${t.length*6.8+20}" height="26" rx="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x2}" y="${y2+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${esc(t)}</text>`).join('')}</svg>`:'<p style="margin-top:8px"><i>Clients: to add</i></p>');
+  c.style.display='block';const r=c.getBoundingClientRect();c.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2))+'px';c.style.top=Math.min(innerHeight-r.height-8,y+14)+'px'};
+$('rail').addEventListener('mouseover',e=>{const b=e.target.closest('[data-i]');const s=b&&stations[+b.dataset.i];if(!s||!s.job){cc(null);return}const r=b.getBoundingClientRect();cc(s.job,r.left+r.width/2,r.bottom)});
+$('rail').addEventListener('mouseleave',()=>cc(null));
+$('bars').addEventListener('mouseover',e=>{const b=e.target.closest('.bar');if(!b){cc(null);return}const r=b.querySelector('.lane').getBoundingClientRect();cc(C.jobs[+b.dataset.j],Math.min(r.right-160,Math.max(r.left+160,e.clientX)),r.bottom)});
+$('bars').addEventListener('mouseleave',()=>cc(null));
+addEventListener('scroll',()=>cc(null),{passive:true});
+const edh=()=>{$('editbtn').hidden=location.hash!=='#edit'};edh();addEventListener('hashchange',edh);
+const msg=t=>$('edmsg').textContent=t;
+$('editbtn').addEventListener('click',()=>{$('edt').value=JSON.stringify(C,null,2);msg('');$('ed').classList.add('on')});
+$('apply').addEventListener('click',()=>{try{const n=JSON.parse($('edt').value);C=n;build();try{localStorage.setItem('cvDraft',$('edt').value);localStorage.setItem('cvBase',JSON.stringify(PUB))}catch(e){}msg('Applied on this page. Copy it to publish.')}catch(e){msg('Not applied: '+e.message+'. Check commas and quotes near that spot.')}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('edt').value);msg('Copied.')}catch(e){$('edt').select();msg('Press Ctrl+C to copy the selected text.')}});
+$('reset').addEventListener('click',()=>{C=structuredClone(PUB);try{localStorage.removeItem('cvDraft')}catch(e){}$('edt').value=JSON.stringify(C,null,2);build();msg('Back to the published text.')});
+
+fetch('content.json').then(r=>r.json()).then(j=>{PUB=j;let d=null;try{if(localStorage.getItem('cvBase')===JSON.stringify(j))d=JSON.parse(localStorage.getItem('cvDraft')||'null');else{localStorage.removeItem('cvDraft');localStorage.removeItem('cvBase')}}catch(e){}C=d||structuredClone(j);build()}).catch(()=>{$('hint').textContent='Could not load content.json'});
+}
+</script>
+</body>
+</html>

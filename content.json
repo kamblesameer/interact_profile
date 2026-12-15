@@ -1,0 +1,451 @@
+{
+  "name": "Sameer Kamble",
+  "headline": "Senior Program & Delivery Leader · AI-enabled transformation",
+  "location": "Pune, India · open to remote roles and relocation for the right role · 90-day notice period",
+  "years": "22+",
+  "pitch": {
+    "Program": "I run global portfolios: 3 programs, 10 applications, 5 countries. Every week the CTO and CPO get one clear view of risks, dependencies and decisions.",
+    "Delivery": "80+ enterprise releases across clients and programs. Teams of up to 150. A £5M+ banking cloud migration. I make delivery predictable.",
+    "Director": "India Leadership Team member building GCC capability. A quality-engineering foundation, with AI built into how delivery runs."
+  },
+  "stats": [
+    [
+      "22+",
+      "years, from VoIP engineering to program leadership"
+    ],
+    [
+      "80+",
+      "enterprise releases across various clients & programs"
+    ],
+    [
+      "150",
+      "people in the largest organisation I led"
+    ],
+    [
+      "15 min",
+      "weekly leadership reporting, down from ~2 days"
+    ]
+  ],
+  "ai": {
+    "title": "AI-enabled delivery",
+    "intro": "AI is part of how I run delivery, not a side project. I design the workflow, the rules and the checks; AI coding tools write the code. I am not an AI engineer.",
+    "tools": [
+      "OpenAI / ChatGPT",
+      "Claude",
+      "Cursor (AI-assisted coding)",
+      "Model Context Protocol (MCP)",
+      "Atlassian Rovo agents",
+      "Jira",
+      "Jellyfish"
+    ],
+    "items": [
+      {
+        "title": "AI usage and engineering productivity dashboard",
+        "text": "Built an app that tracks AI usage, AI cost and pull requests per person and team for about 100 engineers, using data from Jira, Jellyfish and Snowflake. Leadership uses it for AI and productivity decisions.",
+        "tag": "Built at Allvue"
+      },
+      {
+        "title": "Plain-English questions on delivery data",
+        "text": "Built Atlassian Rovo agents that leaders can call from ChatGPT through the Atlassian MCP connection, to ask about work in Jira and Confluence in plain English.",
+        "tag": "MCP · Rovo"
+      },
+      {
+        "title": "AI cost control by design",
+        "text": "Put fixed, rule-based (deterministic) processing ahead of AI model calls, so the model runs only where it adds value. AI calls and token use fell by about 60%, with no loss of core functionality.",
+        "tag": "~60% fewer AI calls"
+      }
+    ],
+    "showPCC": true,
+    "pcc": {
+      "title": "Program Command Centre",
+      "tag": "Built at Allvue · used by the CXO team",
+      "text": "Designed and built, using Cursor and OpenAI, a multi-agent platform that tracks actions, risks and dependencies and writes executive summaries from Jira, Confluence, GitHub and Teams data. Used by the CXO team and about 15 team and tech leads, with role-based access. Weekly Steering Committee reporting went from about 2 days to 15 minutes."
+    }
+  },
+  "cases": {
+    "cloud": {
+      "tag": "Cloud transformation",
+      "title": "£5M+ banking cloud transformation",
+      "ctx": "Enterprise cloud transformation for a leading UK banking client.",
+      "role": "Delivery Manager owning governance, risk management, stakeholder engagement and transformation planning, with about 85 people across development, testing and infrastructure.",
+      "did": "Directed the migration of three major applications to Salesforce and AWS, and led tech-debt remediation of a large mainframe-based fraud detection application, using Agile delivery practices.",
+      "out": "Programs valued at £5M+ delivered for the client."
+    },
+    "rel": {
+      "tag": "Telecom delivery",
+      "title": "80+ releases across clients and programs",
+      "ctx": "Enterprise telecom delivery for major European clients including Telenet, Vodafone, Liberty Global and Orange.",
+      "role": "Manager – Service Delivery for organisations of up to 150 people across development, QA, release and infrastructure.",
+      "did": "Ran release delivery across multiple clients and programs, played a key role in Agile transformation and DevOps adoption, and managed governance with Director, VP and senior client stakeholders in Belgium, the Netherlands and the UK.",
+      "out": "80+ enterprise releases delivered, with multiple client recognitions for delivery excellence."
+    },
+    "gate": {
+      "tag": "Engineering governance",
+      "title": "Release management operating model",
+      "ctx": "15+ engineering teams releasing without one shared standard.",
+      "role": "Owner of the release management and governance operating model.",
+      "did": "Set up a standard release management and governance model with shared KPIs, governance standards and executive reporting, aligned to go-to-market launch readiness.",
+      "out": "Better cross-functional alignment, delivery transparency and release predictability across 15+ teams."
+    },
+    "port": {
+      "tag": "Portfolio leadership",
+      "title": "Global transformation portfolio",
+      "ctx": "3 programs and 10 applications across India, the US, the UK, Poland and Ukraine.",
+      "role": "Portfolio lead with 8 direct reports, influencing 50+ stakeholders across Product, Engineering and Operations.",
+      "did": "Run weekly Steering Committee governance with the CTO and CPO: portfolio reporting, risk management and decision support.",
+      "out": "One 360-degree view of complex transformation work for senior leadership."
+    }
+  },
+  "jobs": [
+    {
+      "id": "ny",
+      "company": "NetYantra India Pvt. Ltd.",
+      "role": "VoIP Engineer",
+      "dates": "Jun 2004 – Apr 2007",
+      "from": 2004.42,
+      "to": 2007.25,
+      "summary": "Start-up · NY-Cube™, a SIP-based VoIP server.",
+      "points": [
+        "Led a 6-member team covering QA and customer support.",
+        "Functional and performance testing; designed test networks and set up VoIP devices.",
+        "Set up call-centre and IP-PBX environments and built multilingual IVR flows to customer needs.",
+        "Ran customer demos and product training; resolved customer issues with R&D and development."
+      ],
+      "cases": [],
+      "skills": [
+        [
+          "Testing & QA",
+          35
+        ],
+        [
+          "Telecom & VoIP technology",
+          30
+        ],
+        [
+          "Stakeholder & customer management",
+          20
+        ],
+        [
+          "Team leadership & people",
+          15
+        ]
+      ],
+      "clients": [
+        "D-Link (India, Singapore)",
+        "Telstra UK",
+        "Viettel",
+        "Reliance",
+        "Paramount Health"
+      ]
+    },
+    {
+      "id": "inc",
+      "company": "Incubon",
+      "role": "QA Lead",
+      "dates": "May 2007 – Nov 2009",
+      "from": 2007.33,
+      "to": 2009.83,
+      "summary": "Start-up · OSS clustered VoIP soft-switch and RADIUS billing server.",
+      "points": [
+        "Led testing teams of 10 (soft-switch) and 7 (billing server).",
+        "Owned test planning and test strategy; analyzed business requirements.",
+        "Load, BHCA, media, codec and voice-quality testing; mobile application testing (J2ME, SDK).",
+        "Billing testing for MNO, MVNO, ISP and Wi-Fi: prepaid, postpaid, add-on packs and self-care portal.",
+        "Wrote shell-script utilities for automated backups, SIP request testing and failure-time log capture."
+      ],
+      "cases": [],
+      "skills": [
+        [
+          "Testing & QA",
+          45
+        ],
+        [
+          "Team leadership & people",
+          20
+        ],
+        [
+          "Telecom & VoIP technology",
+          20
+        ],
+        [
+          "Stakeholder & customer management",
+          15
+        ]
+      ],
+      "clients": []
+    },
+    {
+      "id": "xor",
+      "company": "Xoriant Solutions",
+      "role": "Senior Software Engineer",
+      "dates": "Nov 2009 – Jul 2010",
+      "from": 2009.83,
+      "to": 2010.5,
+      "summary": "Traffic Director: load distribution for ISP servers.",
+      "points": [
+        "Wrote test scenarios and cases for new business requirements.",
+        "Ran impact analysis and built mitigation plans.",
+        "Reviewed test scripts and cases written by the team.",
+        "Automated installs, builds and regression runs with shell scripts."
+      ],
+      "cases": [],
+      "skills": [
+        [
+          "Testing & QA",
+          60
+        ],
+        [
+          "Program governance & transformation",
+          25
+        ],
+        [
+          "Team leadership & people",
+          15
+        ]
+      ],
+      "clients": []
+    },
+    {
+      "id": "tm",
+      "company": "Tech Mahindra",
+      "role": "Manager – Service Delivery",
+      "dates": "Jul 2010 – May 2021",
+      "from": 2010.5,
+      "to": 2021.33,
+      "summary": "Enterprise telecom delivery for major European clients.",
+      "points": [
+        "Led delivery programs for Telenet, Vodafone, Liberty Global and Orange BE.",
+        "Managed organisations of up to 150 people across development, QA, release and infrastructure.",
+        "Delivered 80+ enterprise releases across various clients and programs.",
+        "Key role in Agile transformation and DevOps adoption.",
+        "Received multiple client recognitions for delivery excellence."
+      ],
+      "cases": [
+        "rel"
+      ],
+      "skills": [
+        [
+          "Release & delivery",
+          40
+        ],
+        [
+          "Team leadership & people",
+          25
+        ],
+        [
+          "Stakeholder & customer management",
+          20
+        ],
+        [
+          "Program governance & transformation",
+          15
+        ]
+      ],
+      "clients": [
+        "Telenet",
+        "Vodafone",
+        "Liberty Global",
+        "Orange BE",
+        "Base Company",
+        "O2",
+        "Telstra",
+        "Unity Media",
+        "Digicel"
+      ]
+    },
+    {
+      "id": "cg",
+      "company": "Capgemini",
+      "role": "Delivery Manager",
+      "dates": "Jul 2021 – Dec 2025",
+      "from": 2021.5,
+      "to": 2025.92,
+      "summary": "Enterprise cloud transformation for a leading UK bank.",
+      "points": [
+        "Led cloud transformation programs valued at £5M+.",
+        "Managed about 85 people across development, testing and infrastructure.",
+        "Directed migration of three major applications to Salesforce and AWS.",
+        "Led tech-debt remediation of a large mainframe-based fraud detection application."
+      ],
+      "cases": [
+        "cloud"
+      ],
+      "skills": [
+        [
+          "Program governance & transformation",
+          40
+        ],
+        [
+          "Team leadership & people",
+          20
+        ],
+        [
+          "Stakeholder & customer management",
+          20
+        ],
+        [
+          "Release & delivery",
+          20
+        ]
+      ],
+      "clients": [
+        "Barclays"
+      ]
+    },
+    {
+      "id": "av",
+      "company": "Allvue Systems",
+      "role": "Senior Program Manager",
+      "dates": "Dec 2025 – present",
+      "from": 2025.92,
+      "to": 2026.95,
+      "now": true,
+      "summary": "Pune GCC · India Leadership Team.",
+      "points": [
+        "Setting up AI governance and policies.",
+        "Lead 3 programs and 10 applications across 5 countries.",
+        "Partner with the CTO and CPO through weekly Steering Committee governance.",
+        "Set up a release management operating model across 15+ engineering teams.",
+        "Contribute to GCC growth, talent development and hiring of Release Managers and Scrum Masters."
+      ],
+      "cases": [
+        "port",
+        "gate"
+      ],
+      "skills": [
+        [
+          "Program governance & transformation",
+          30
+        ],
+        [
+          "AI-enabled delivery",
+          30
+        ],
+        [
+          "Release & delivery",
+          15
+        ],
+        [
+          "Stakeholder & customer management",
+          15
+        ],
+        [
+          "Team leadership & people",
+          10
+        ]
+      ],
+      "clients": []
+    }
+  ],
+  "education": [
+    [
+      "Bachelor of Commerce, Mumbai University",
+      "Mar 2002"
+    ]
+  ],
+  "certs": [
+    [
+      "Certified ScrumMaster (CSM), Scrum Alliance",
+      "2019"
+    ],
+    [
+      "ISTQB Foundation Level",
+      ""
+    ],
+    [
+      "Red Hat Enterprise Linux 9 (RHEL 9)",
+      ""
+    ],
+    [
+      "Manual Software Testing, SQTL Institute",
+      ""
+    ]
+  ],
+  "clients": "Barclays, Telenet, Base Company, Orange, Liberty Global, Vodafone, O2, Telstra, Unity Media, Digicel, D-Link, Viettel, Reliance, Paramount Health",
+  "skills": [
+    {
+      "h": "Program leadership",
+      "v": [
+        "Program and portfolio management",
+        "PMO and governance",
+        "Executive stakeholder management",
+        "Release, change and risk management",
+        "Go-to-market readiness"
+      ]
+    },
+    {
+      "h": "Delivery",
+      "v": [
+        "Agile and SAFe",
+        "DevOps and CI/CD",
+        "Service delivery management",
+        "Global teams up to 150 people",
+        "Jira and Confluence"
+      ]
+    },
+    {
+      "h": "Quality engineering",
+      "v": [
+        "Test strategy and planning (ISTQB)",
+        "Load and performance testing",
+        "Shell-script test automation (early career)",
+        "Impact analysis and mitigation plans"
+      ]
+    },
+    {
+      "h": "Telecom domain",
+      "v": [
+        "SIP and VoIP platforms",
+        "IVR, IP-PBX and call centres",
+        "OSS and soft-switch",
+        "Billing for MNO, MVNO and ISP (RADIUS)"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Do you write code?",
+      "Not as a developer. Early in my career I wrote shell scripts for test automation. Today I direct builds with AI coding tools and review results with engineers."
+    ],
+    [
+      "Have you owned a P&L or budget?",
+      "No. My strength is program governance, delivery and transformation."
+    ],
+    [
+      "Where can you work from?",
+      "Pune is my base. I am open to remote roles and would relocate for the right role and company."
+    ],
+    [
+      "What is your notice period?",
+      "90 days."
+    ],
+    [
+      "Can you share references?",
+      "Yes, shared on request."
+    ]
+  ],
+  "contact": {
+    "email": "sameerkamble[AT]gmail[DOT]com",
+    "linkedin": "https://www.linkedin.com/in/sameer-kamble"
+  },
+  "introLabel": "Introduction",
+  "skillAreas": [
+    "Program governance & transformation",
+    "Release & delivery",
+    "Testing & QA",
+    "Telecom & VoIP technology",
+    "Stakeholder & customer management",
+    "Team leadership & people",
+    "AI-enabled delivery"
+  ],
+  "skillNote": "Split is my own estimate of where my time went in each role.",
+  "skillShort": [
+    "Governance",
+    "Release & delivery",
+    "Testing & QA",
+    "Telecom & VoIP",
+    "Stakeholders",
+    "Team leadership",
+    "AI delivery"
+  ]
+}
