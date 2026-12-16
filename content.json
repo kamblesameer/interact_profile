@@ -189,24 +189,20 @@
         "Reviewed test scripts and cases written by the team.",
         "Automated installs, builds and regression runs with shell scripts."
       ],
-      "cases": [
-        "Mobixell"
-],
+      "cases": [],
       "skills": [
         [
           "Testing & QA",
-          60
-        ],
-        [
-          "Test, Process Automation",
-          25
+          85
         ],
         [
           "Team leadership & people",
           15
         ]
       ],
-      "clients": []
+      "clients": [
+        "Mobixell"
+      ]
     },
     {
       "id": "tm",
@@ -252,7 +248,7 @@
         "Base Company BE",
         "O2 DE",
         "Unity Media NL"
-       ]
+      ]
     },
     {
       "id": "cg",
@@ -434,6 +430,8 @@
   "skillAreas": [
     "Program governance & transformation",
     "Release & delivery",
+    "Testing & QA",
+    "Telecom & VoIP technology",
     "Stakeholder & customer management",
     "Team leadership & people",
     "AI-enabled delivery",
@@ -447,6 +445,7 @@
     "Telecom & VoIP",
     "Stakeholders",
     "Team leadership",
-    "AI delivery"
+    "AI delivery",
+    "Impact analysis"
   ]
 }

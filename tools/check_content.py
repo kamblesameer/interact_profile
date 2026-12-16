@@ -13,8 +13,8 @@ def check(c):
     if err:
         return err, warn
     areas, cases = c["skillAreas"], c["cases"]
-    if len(areas) > 7:
-        err.append(f"skillAreas has {len(areas)} entries; the charts have colours for 7")
+    if len(areas) > 8:
+        err.append(f"skillAreas has {len(areas)} entries; the charts have colours for 8")
     short = c.get("skillShort")
     if short and len(short) != len(areas):
         warn.append(f"skillShort has {len(short)} labels but skillAreas has {len(areas)}")

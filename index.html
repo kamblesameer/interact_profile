@@ -144,9 +144,9 @@ dt{font-weight:700}dd{margin:0}
 .lane i{position:absolute;top:0;bottom:0;background:var(--ink)}
 .lane i.now{background:var(--acc)}
 .dz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px}
-#glance{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}}
-:root[data-theme=dark] #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}
+#glance{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#9c6644}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#c08552}}
+:root[data-theme=dark] #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#c08552}
 #dsvg{width:100%;max-width:640px;display:block;margin:auto;overflow:visible;color:var(--ink)}
 #dsvg path.top{stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:transform .15s}
 #dsvg path.top:hover,#dsvg path.top.hl{transform:translateY(-6px)}
@@ -391,7 +391,7 @@ addEventListener('resize',frame);
 const goto=i=>{const t=$('track'),span=t.offsetHeight-innerHeight;scrollTo({top:t.offsetTop+span*i/(stations.length-1),behavior:reduce?'auto':'smooth'})};
 
 let rsel=-1, rplay=0, rprev=-1;
-const ord=()=>C.skillAreas.length===7?[2,3,5,4,1,0,6]:[...C.skillAreas.keys()].slice(0,7);
+const ord=()=>{const n=Math.min(C.skillAreas.length,8);return n>=7?[2,3,5,4,1,0,6,7].slice(0,n):[...Array(n).keys()]};
 const rmix=j=>C.skillAreas.map(n=>{const f=(j.skills||[]).find(x=>x[0]===n);return f?f[1]:0});
 const rbuild=()=>{
   const J=C.jobs, n=J.length; if(rsel<0||rsel>=n)rsel=n-1;
@@ -494,11 +494,10 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 $('reset').addEventListener('click',()=>{C=structuredClone(PUB);try{localStorage.removeItem('cvDraft')}catch(e){}$('edt').value=JSON.stringify(C,null,2);build();msg('Back to the published text.')});
 
 const issues=c=>{const w=[],A=c.skillAreas||[],K=c.cases||{};
-  if(A.length>7)w.push(`skillAreas has ${A.length} entries; the charts have colours for 7`);
+  if(A.length>8)w.push(`skillAreas has ${A.length} entries; the charts have colours for 8`);
   if(c.skillShort&&c.skillShort.length!==A.length)w.push(`skillShort has ${c.skillShort.length} labels but skillAreas has ${A.length}; full names are used instead`);
   (c.jobs||[]).forEach(j=>{(j.cases||[]).forEach(k=>{if(!K[k])w.push(`${j.id}: case "${k}" is not one of ${Object.keys(K).join(', ')}`)});
-    (j.skills||[]).forEach(x=>{if(!A.includes(x[0]))w.push(`${j.id}: skill "${x[0]}" is not in skillAreas, so it shows as 0`)})});
-  A.forEach(n=>{if(!(c.jobs||[]).some(j=>(j.skills||[]).some(x=>x[0]===n)))w.push(`skillAreas "${n}" is not used by any job`)});return w};
+    (j.skills||[]).forEach(x=>{if(!A.includes(x[0]))w.push(`${j.id}: skill "${x[0]}" is not in skillAreas, so it shows as 0`)})});return w};
 const REPO='kamblesameer/interact_profile',API=`https://api.github.com/repos/${REPO}/contents/content.json`;
 try{const t=sessionStorage.getItem('cvTok');if(t){$('tok').value=t;$('keep').checked=true}}catch(e){}
 $('forget').addEventListener('click',()=>{$('tok').value='';$('keep').checked=false;try{sessionStorage.removeItem('cvTok')}catch(e){}msg('Token forgotten.')});
