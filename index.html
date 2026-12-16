@@ -274,13 +274,22 @@ footer h2{color:var(--bg)}footer p{margin:4px 0}
 .row button{min-height:44px;padding:0 16px;border:2px solid var(--line);background:none;font-weight:700}
 .row button.pri{background:var(--ink);color:var(--bg)}
 #edmsg{margin:10px 0 0;font-weight:600}
+#own{margin-top:14px;border-top:2px solid var(--line);padding-top:10px}
+#own summary{font-weight:700;cursor:pointer}
+#tok{width:100%;max-width:520px;min-height:40px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink)}
 </style>
 <div class="ov" id="ed" role="dialog" aria-modal="true" aria-labelledby="edh"><div class="box">
   <button class="x" data-close aria-label="Close">✕</button>
   <h3 id="edh">Edit your CV text</h3>
-  <p style="margin:0 0 10px">Change any text between quotes, keep the commas and brackets. <b>Apply</b> shows it on this page in your browser only. <b>Copy</b> to paste it to Claude, or into content.json on GitHub, to publish it.</p>
+  <p style="margin:0 0 10px">Change any text between quotes, keep the commas and brackets. <b>Apply</b> shows it on this page in your browser only. <b>Publish</b> (owner only, below) puts it on the live site.</p>
   <textarea id="edt" spellcheck="true" aria-label="CV content"></textarea>
   <div class="row"><button class="pri" id="apply">Apply</button><button id="copy">Copy</button><button id="reset">Reset to published</button></div>
+  <details id="own"><summary>Owner: publish to the live site</summary>
+    <p>Saves content.json to GitHub; the site updates in about a minute. Needs your GitHub fine-grained token with access to <b>only this repository</b> and <b>Contents: Read and write</b>, nothing else, with a short expiry. Anyone holding the token can change this repo, so never share it and revoke it on GitHub if it leaks. Visitors without it cannot save.</p>
+    <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." aria-label="GitHub token">
+    <label style="display:block;margin-top:6px"><input type="checkbox" id="keep"> Keep until this tab closes</label>
+    <div class="row"><button class="pri" id="pub">Publish</button><button id="forget">Forget token</button></div>
+  </details>
   <p id="edmsg" role="status"></p>
 </div></div>
 
@@ -483,6 +492,24 @@ $('editbtn').addEventListener('click',()=>{$('edt').value=JSON.stringify(C,null,
 $('apply').addEventListener('click',()=>{try{const n=JSON.parse($('edt').value);C=n;build();try{localStorage.setItem('cvDraft',$('edt').value);localStorage.setItem('cvBase',JSON.stringify(PUB))}catch(e){}msg('Applied on this page. Copy it to publish.')}catch(e){msg('Not applied: '+e.message+'. Check commas and quotes near that spot.')}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('edt').value);msg('Copied.')}catch(e){$('edt').select();msg('Press Ctrl+C to copy the selected text.')}});
 $('reset').addEventListener('click',()=>{C=structuredClone(PUB);try{localStorage.removeItem('cvDraft')}catch(e){}$('edt').value=JSON.stringify(C,null,2);build();msg('Back to the published text.')});
+
+const REPO='kamblesameer/interact_profile',API=`https://api.github.com/repos/${REPO}/contents/content.json`;
+try{const t=sessionStorage.getItem('cvTok');if(t){$('tok').value=t;$('keep').checked=true}}catch(e){}
+$('forget').addEventListener('click',()=>{$('tok').value='';$('keep').checked=false;try{sessionStorage.removeItem('cvTok')}catch(e){}msg('Token forgotten.')});
+$('pub').addEventListener('click',async()=>{const t=$('tok').value.trim();if(!t)return msg('Enter your token first.');
+  let n;try{n=JSON.parse($('edt').value)}catch(e){return msg('Not published: '+e.message+'. Check commas and quotes near that spot.')}
+  if(!n||typeof n!=='object'||Array.isArray(n)||!n.name)return msg('Not published: the content must be an object with a "name".');
+  try{$('keep').checked?sessionStorage.setItem('cvTok',t):sessionStorage.removeItem('cvTok')}catch(e){}
+  const H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};$('pub').disabled=true;msg('Publishing...');
+  try{let r=await fetch(API+'?ref=main',{headers:H,cache:'no-store'});if(!r.ok)throw Error(r.status===401?'token rejected (expired or wrong)':r.status===404?'token has no access to this repository':'GitHub said '+r.status);
+    const cur=await r.json(),old=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+    if(JSON.stringify(old)!==JSON.stringify(PUB))throw Error('content.json changed on GitHub since this page loaded. Copy your text, reload, and try again');
+    const txt=JSON.stringify(n,null,2)+'\n',b=new TextEncoder().encode(txt);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));
+    r=await fetch(API,{method:'PUT',headers:H,body:JSON.stringify({message:'Update CV content from the site editor',content:btoa(bin),sha:cur.sha,branch:'main'})});
+    if(!r.ok)throw Error(r.status===403||r.status===404?'token lacks Contents write on this repository':'GitHub said '+r.status);
+    PUB=structuredClone(n);C=n;build();try{localStorage.removeItem('cvDraft');localStorage.removeItem('cvBase')}catch(e){}
+    msg('Published. The live site updates in about a minute.')}
+  catch(e){msg('Not published: '+e.message+'.')}finally{$('pub').disabled=false}});
 
 fetch('content.json').then(r=>r.json()).then(j=>{PUB=j;let d=null;try{if(localStorage.getItem('cvBase')===JSON.stringify(j))d=JSON.parse(localStorage.getItem('cvDraft')||'null');else{localStorage.removeItem('cvDraft');localStorage.removeItem('cvBase')}}catch(e){}C=d||structuredClone(j);build()}).catch(()=>{$('hint').textContent='Could not load content.json'});
 }
