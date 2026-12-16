@@ -2,15 +2,15 @@
   "name": "Sameer Kamble",
   "headline": "Senior Program & Delivery Leader · AI-enabled transformation",
   "location": "Pune, India · open to remote roles and relocation for the right role · 90-day notice period",
-  "years": "22+",
+  "years": "22",
   "pitch": {
-    "Program": "I run global portfolios: 3 programs, 10 applications, 5 countries. Every week the CTO and CPO get one clear view of risks, dependencies and decisions.",
-    "Delivery": "80+ enterprise releases across clients and programs. Teams of up to 150. A £5M+ banking cloud migration. I make delivery predictable.",
-    "Director": "India Leadership Team member building GCC capability. A quality-engineering foundation, with AI built into how delivery runs."
+    "Program": "Program leader running global portfolios end to end: governance, risk and dependency management, and Steering Committee reporting to the CTO and CPO.",
+    "Delivery": "Delivery leader with 80+ enterprise releases across 8 concurrent telecom programs, a £5M+ banking cloud transformation, and teams of up to 150 people.",
+    "Director": "Transformation and GCC leader on the India Leadership Team, combining a quality-engineering foundation with practical, governed use of GenAI in delivery."
   },
   "stats": [
     [
-      "22+",
+      "22",
       "years, from VoIP engineering to program leadership"
     ],
     [
@@ -23,12 +23,12 @@
     ],
     [
       "15 min",
-      "weekly leadership reporting, down from ~2 days"
+      "weekly CXO reporting, down from ~2 days using GenAI"
     ]
   ],
   "ai": {
     "title": "AI-enabled delivery",
-    "intro": "AI is part of how I run delivery, not a side project. I design the workflow, the rules and the checks; AI coding tools write the code. I am not an AI engineer.",
+    "intro": "AI is part of how I run delivery, not a side project. I design the workflow, the rules and the checks; AI coding tools write the code.",
     "tools": [
       "OpenAI / ChatGPT",
       "Claude",
@@ -42,12 +42,12 @@
       {
         "title": "AI usage and engineering productivity dashboard",
         "text": "Built an app that tracks AI usage, AI cost and pull requests per person and team for about 100 engineers, using data from Jira, Jellyfish and Snowflake. Leadership uses it for AI and productivity decisions.",
-        "tag": "Built at Allvue"
+        "tag": "Built at Allvue Systems"
       },
       {
-        "title": "Plain-English questions on delivery data",
-        "text": "Built Atlassian Rovo agents that leaders can call from ChatGPT through the Atlassian MCP connection, to ask about work in Jira and Confluence in plain English.",
-        "tag": "MCP · Rovo"
+        "title": "Pro-active alerting & Monitoring",
+        "text": "Designed a workflow to fetch Production logs from AWS Cloudwatch for clients using multiple applications and generating an alerts based on the detected failures/errors from logs.",
+        "tag": "MCP · Coursor · AWS Cloudwatch"
       },
       {
         "title": "AI cost control by design",
@@ -59,7 +59,7 @@
     "pcc": {
       "title": "Program Command Centre",
       "tag": "Built at Allvue · used by the CXO team",
-      "text": "Designed and built, using Cursor and OpenAI, a multi-agent platform that tracks actions, risks and dependencies and writes executive summaries from Jira, Confluence, GitHub and Teams data. Used by the CXO team and about 15 team and tech leads, with role-based access. Weekly Steering Committee reporting went from about 2 days to 15 minutes."
+      "text": "Designed and built, using Cursor and OpenAI, a multi-agent platform that tracks actions, risks and dependencies and writes executive summaries from Jira, Confluence, GitHub, Slack and Teams data. Used by the CXO team and about ~15 team and tech leads, with role-based access. Weekly Steering Committee reporting went from about 2 days to 15 minutes."
     }
   },
   "cases": {
@@ -135,7 +135,8 @@
         "Telstra UK",
         "Viettel",
         "Reliance",
-        "Paramount Health"
+        "Paramount Health",
+        "FIC"
       ]
     },
     {
@@ -188,14 +189,16 @@
         "Reviewed test scripts and cases written by the team.",
         "Automated installs, builds and regression runs with shell scripts."
       ],
-      "cases": [],
+      "cases": [
+        "Mobixell"
+],
       "skills": [
         [
           "Testing & QA",
           60
         ],
         [
-          "Program governance & transformation",
+          "Test, Process Automation",
           25
         ],
         [
@@ -230,7 +233,7 @@
         ],
         [
           "Team leadership & people",
-          25
+          15
         ],
         [
           "Stakeholder & customer management",
@@ -238,20 +241,18 @@
         ],
         [
           "Program governance & transformation",
-          15
+          25
         ]
       ],
       "clients": [
-        "Telenet",
-        "Vodafone",
-        "Liberty Global",
+        "Telenet BE",
+        "Vodafone UK",
+        "Liberty Global NL",
         "Orange BE",
-        "Base Company",
-        "O2",
-        "Telstra",
-        "Unity Media",
-        "Digicel"
-      ]
+        "Base Company BE",
+        "O2 DE",
+        "Unity Media NL"
+       ]
     },
     {
       "id": "cg",
@@ -262,10 +263,10 @@
       "to": 2025.92,
       "summary": "Enterprise cloud transformation for a leading UK bank.",
       "points": [
-        "Led cloud transformation programs valued at £5M+.",
+        "Led cloud transformation programs valued at £5M+ for Barclays UK",
+        "Led Contact Centre transformation from legacy platform to Salesforce for Barclays US",
         "Managed about 85 people across development, testing and infrastructure.",
-        "Directed migration of three major applications to Salesforce and AWS.",
-        "Led tech-debt remediation of a large mainframe-based fraud detection application."
+        "Led tech-debt remediation of a large mainframe-based fraud detection application to AWS platform"
       ],
       "cases": [
         "cloud"
@@ -303,10 +304,11 @@
       "summary": "Pune GCC · India Leadership Team.",
       "points": [
         "Setting up AI governance and policies.",
+        "Successfully built multiple agents using OpenAI to boost the productivity. Also built and hosted custom agents using Cursor to automate the complex workflows.",
         "Lead 3 programs and 10 applications across 5 countries.",
         "Partner with the CTO and CPO through weekly Steering Committee governance.",
         "Set up a release management operating model across 15+ engineering teams.",
-        "Contribute to GCC growth, talent development and hiring of Release Managers and Scrum Masters."
+        "Contribute to GCC growth, talent development, mentoring and hiring of Release Managers and Scrum Masters."
       ],
       "cases": [
         "port",
@@ -350,15 +352,15 @@
     ],
     [
       "ISTQB Foundation Level",
-      ""
+      "2005"
     ],
     [
       "Red Hat Enterprise Linux 9 (RHEL 9)",
-      ""
+      "2004"
     ],
     [
       "Manual Software Testing, SQTL Institute",
-      ""
+      "2004"
     ]
   ],
   "clients": "Barclays, Telenet, Base Company, Orange, Liberty Global, Vodafone, O2, Telstra, Unity Media, Digicel, D-Link, Viettel, Reliance, Paramount Health",
@@ -409,7 +411,7 @@
     ],
     [
       "Have you owned a P&L or budget?",
-      "No. My strength is program governance, delivery and transformation."
+      "No. My strength is program governance, delivery and transformation. However, I do perform resource planning, prevent the revenue leakages by analyzing various reports."
     ],
     [
       "Where can you work from?",
@@ -421,7 +423,7 @@
     ],
     [
       "Can you share references?",
-      "Yes, shared on request."
+      "Yes, references are available on request."
     ]
   ],
   "contact": {
@@ -432,11 +434,10 @@
   "skillAreas": [
     "Program governance & transformation",
     "Release & delivery",
-    "Testing & QA",
-    "Telecom & VoIP technology",
     "Stakeholder & customer management",
     "Team leadership & people",
-    "AI-enabled delivery"
+    "AI-enabled delivery",
+    "Early impact analysis and mitigation plan"
   ],
   "skillNote": "Split is my own estimate of where my time went in each role.",
   "skillShort": [
