@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check content.json is valid
-        run: python3 -m json.tool content.json > /dev/null
+        run: python3 tools/check_content.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

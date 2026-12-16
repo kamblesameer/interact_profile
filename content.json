@@ -189,24 +189,20 @@
         "Reviewed test scripts and cases written by the team.",
         "Automated installs, builds and regression runs with shell scripts."
       ],
-      "cases": [
-        "Mobixell"
-],
+      "cases": [],
       "skills": [
         [
           "Testing & QA",
-          60
-        ],
-        [
-          "Test, Process Automation",
-          25
+          85
         ],
         [
           "Team leadership & people",
           15
         ]
       ],
-      "clients": []
+      "clients": [
+        "Mobixell"
+      ]
     },
     {
       "id": "tm",
@@ -229,7 +225,7 @@
       "skills": [
         [
           "Release & delivery",
-          40
+          35
         ],
         [
           "Team leadership & people",
@@ -242,6 +238,10 @@
         [
           "Program governance & transformation",
           25
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": [
@@ -252,7 +252,7 @@
         "Base Company BE",
         "O2 DE",
         "Unity Media NL"
-       ]
+      ]
     },
     {
       "id": "cg",
@@ -274,7 +274,7 @@
       "skills": [
         [
           "Program governance & transformation",
-          40
+          35
         ],
         [
           "Team leadership & people",
@@ -287,6 +287,10 @@
         [
           "Release & delivery",
           20
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": [
@@ -317,7 +321,7 @@
       "skills": [
         [
           "Program governance & transformation",
-          30
+          25
         ],
         [
           "AI-enabled delivery",
@@ -334,6 +338,10 @@
         [
           "Team leadership & people",
           10
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": []
@@ -434,6 +442,8 @@
   "skillAreas": [
     "Program governance & transformation",
     "Release & delivery",
+    "Testing & QA",
+    "Telecom & VoIP technology",
     "Stakeholder & customer management",
     "Team leadership & people",
     "AI-enabled delivery",
@@ -447,6 +457,7 @@
     "Telecom & VoIP",
     "Stakeholders",
     "Team leadership",
-    "AI delivery"
+    "AI delivery",
+    "Impact analysis"
   ]
 }

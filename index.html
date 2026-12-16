@@ -144,9 +144,9 @@ dt{font-weight:700}dd{margin:0}
 .lane i{position:absolute;top:0;bottom:0;background:var(--ink)}
 .lane i.now{background:var(--acc)}
 .dz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px}
-#glance{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}}
-:root[data-theme=dark] #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef}
+#glance{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#9c6644}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#c08552}}
+:root[data-theme=dark] #glance{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#c08552}
 #dsvg{width:100%;max-width:640px;display:block;margin:auto;overflow:visible;color:var(--ink)}
 #dsvg path.top{stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:transform .15s}
 #dsvg path.top:hover,#dsvg path.top.hl{transform:translateY(-6px)}
@@ -307,7 +307,7 @@ const intro=()=>`<div class="panel intro"><small>${esc(C.introLabel||"Introducti
 
 const build=()=>{
   const yr=j=>String(Math.floor(j.from)), sh=n=>n.replace(/ (India )?Pvt\. Ltd\.| Solutions| Systems/g,'');
-  stations=[{id:'start',rail:C.introLabel||'Introduction',intro:1},{id:'aiw',rail:'AI work',ai:1,tag:'Now',title:C.ai.title,sum:C.ai.intro,pts:aiItems().map(i=>i.title)},...[...C.jobs].reverse().map(j=>({id:j.id,job:j,rail:sh(j.company),yr:yr(j),tag:j.dates,title:j.company,sum:j.role+' · '+j.summary,pts:j.points,c:j.cases}))];
+  stations=[{id:'start',rail:C.introLabel||'Introduction',intro:1},{id:'aiw',rail:'AI work',ai:1,tag:'Now',title:C.ai.title,sum:C.ai.intro,pts:aiItems().map(i=>i.title)},...[...C.jobs].reverse().map(j=>({id:j.id,job:j,rail:sh(j.company),yr:yr(j),tag:j.dates,title:j.company,sum:j.role+' · '+j.summary,pts:j.points,c:(j.cases||[]).filter(k=>C.cases[k])}))];
   $('track').style.height=(stations.length*80+60)+'vh';
   $('world').innerHTML='<div class="floor"><div class="path"></div></div>'+stations.map((s,i)=>{
     const x=i===0||innerWidth<700?0:(i%2?-1:1)*Math.min(260,innerWidth*.16);
@@ -350,7 +350,7 @@ const draw=v=>{
   const top=segs.map(s=>`<path class="top" data-i="${s.i}" d="${arc(s.a0,s.a1,0)}" fill="${col(s.i)}"/><path d="${arc(s.a0,s.a1,0)}" fill="url(#gloss)" pointer-events="none"/>`).join('');
   const lab=segs.filter(s=>s.p>=3).map(s=>{const m=(s.a0+s.a1)/2,sd=Math.sin(m)>=0?1:-1;const[x,y]=pt(R,m,Math.cos(m)<0?H/2:0);return {s,sd,x:+x,y:+y,ty:+y*1.35}});
   [1,-1].forEach(sd=>{const g=lab.filter(l=>l.sd===sd).sort((p,q)=>p.ty-q.ty);for(let k=1;k<g.length;k++)if(g[k].ty-g[k-1].ty<30)g[k].ty=g[k-1].ty+30});
-  const short=C.skillShort||C.skillAreas;
+  const short=(C.skillShort||[]).length===C.skillAreas.length?C.skillShort:C.skillAreas;
   const labs=lab.map(l=>{const lx=l.sd*(R+30);return `<g class="lab"><polyline points="${l.x},${l.y} ${l.sd*(R+14)},${l.ty} ${lx},${l.ty}" fill="none" stroke="var(--mute)" stroke-width="1"/><circle cx="${l.x}" cy="${l.y}" r="2.5" fill="var(--ink)"/><text x="${lx+l.sd*4}" y="${l.ty-3}" text-anchor="${l.sd>0?'start':'end'}" font-size="17" font-weight="800" fill="currentColor">${Math.round(l.s.p)}%</text><text x="${lx+l.sd*4}" y="${l.ty+12}" text-anchor="${l.sd>0?'start':'end'}" font-size="11.5" fill="currentColor">${esc(short[l.s.i])}</text></g>`}).join('');
   $('dsvg').setAttribute('viewBox',innerWidth<760?'-165 -95 330 200':'-300 -140 600 290');$('dsvg').innerHTML=`<defs><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><ellipse cx="0" cy="${H+18}" rx="${R+6}" ry="${R*K*.55}" fill="#000" opacity=".08"/>`+side+top+labs;
 };
@@ -391,11 +391,11 @@ addEventListener('resize',frame);
 const goto=i=>{const t=$('track'),span=t.offsetHeight-innerHeight;scrollTo({top:t.offsetTop+span*i/(stations.length-1),behavior:reduce?'auto':'smooth'})};
 
 let rsel=-1, rplay=0, rprev=-1;
-const ORDER=[2,3,5,4,1,0,6];
+const ord=()=>{const n=Math.min(C.skillAreas.length,8);return n>=7?[2,3,5,4,1,0,6,7].slice(0,n):[...Array(n).keys()]};
 const rmix=j=>C.skillAreas.map(n=>{const f=(j.skills||[]).find(x=>x[0]===n);return f?f[1]:0});
 const rbuild=()=>{
   const J=C.jobs, n=J.length; if(rsel<0||rsel>=n)rsel=n-1;
-  $('rleg').innerHTML=ORDER.slice().reverse().map(i=>`<li><i style="background:var(--s${i+1})"></i>${esc(C.skillAreas[i])}</li>`).join('');
+  $('rleg').innerHTML=ord().slice().reverse().map(i=>`<li><i style="background:var(--s${i+1})"></i>${esc(C.skillAreas[i])}</li>`).join('');
   const sh=t=>t.replace(/ (India )?Pvt\. Ltd\.| Solutions| Systems/g,'');
   $('rcols').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
   $('rcols').innerHTML=J.map((j,k)=>`<button data-r="${k}" aria-label="${esc(j.company)}, ${esc(j.dates)}"></button>`).join('');
@@ -408,11 +408,11 @@ const rdraw=()=>{
   const svg=$('rsvg'), W=svg.clientWidth||800, H=svg.clientHeight||300, J=C.jobs, n=J.length, w=W/n;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const M=J.map(rmix), tot=M.map(m=>m.reduce((a,b)=>a+b,0)||1);
-  const cum=M.map((m,k)=>{let acc=0;const o={};ORDER.forEach(i=>{const v=m[i]/tot[k];o[i]=[acc,acc+v];acc+=v});return o});
+  const cum=M.map((m,k)=>{let acc=0;const o={};ord().forEach(i=>{const v=m[i]/tot[k];o[i]=[acc,acc+v];acc+=v});return o});
   const xs=k=>[k===0?0:k*w+w*.22,k===n-1?W:k*w+w*.78];
   const edge=(i,e)=>{let d='';for(let k=0;k<n;k++){const y=H-cum[k][i][e]*H,[a,b]=xs(k);if(k===0)d+=`M${a} ${y}`;else{const[pa]=xs(k-1),px=xs(k-1)[1],py=H-cum[k-1][i][e]*H,mx=(px+a)/2;d+=`C${mx} ${py} ${mx} ${y} ${a} ${y}`}d+=`L${b} ${y}`}return d};
   const back=(i,e)=>{let d='';for(let k=n-1;k>=0;k--){const y=H-cum[k][i][e]*H,[a,b]=xs(k);if(k===n-1)d+=`L${b} ${y}`;else{const nx=xs(k+1)[0],ny=H-cum[k+1][i][e]*H,mx=(b+nx)/2;d+=`C${mx} ${ny} ${mx} ${y} ${b} ${y}`}d+=`L${a} ${y}`}return d+'Z'};
-  let g='';ORDER.forEach(i=>{if(M.every(m=>!m[i]))return;g+=`<path class="band" data-b="${i}" d="${edge(i,1)}${back(i,0)}" fill="var(--s${i+1})" stroke="var(--bg)" stroke-width="1"/>`});
+  let g='';ord().forEach(i=>{if(M.every(m=>!m[i]))return;g+=`<path class="band" data-b="${i}" d="${edge(i,1)}${back(i,0)}" fill="var(--s${i+1})" stroke="var(--bg)" stroke-width="1"/>`});
   const dim=J.map((_,k)=>`<rect class="dim" data-k="${k}" x="${k*w}" y="0" width="${w}" height="${H}" fill="var(--bg)" opacity="0"/>`).join('');
   const lab=J.map((_,k)=>{const m=M[k];let best=-1,bv=0;m.forEach((v,i)=>{if(v>bv){bv=v;best=i}});const[y0,y1]=cum[k][best];const y=H-(y0+y1)/2*H;return w>70?`<text x="${k*w+w/2}" y="${y+5}" text-anchor="middle" font-size="${W<500?11:13}" font-weight="800" fill="#fff" pointer-events="none">${Math.round(bv)}%</text>`:''}).join('');
   svg.innerHTML=g+dim+lab;
@@ -422,7 +422,7 @@ const rshow=k=>{
   document.querySelectorAll('#rsvg .dim').forEach(r=>r.setAttribute('opacity',+r.dataset.k===k?0:.38));
   document.querySelectorAll('.raxis div').forEach((d,i)=>d.classList.toggle('on',i===k));
   document.querySelectorAll('#rcols button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
-  const rows=ORDER.slice().reverse().filter(i=>m[i]>0).sort((a,b)=>m[b]-m[a]).map(i=>`<div class="srow"><span>${esc(C.skillAreas[i])}</span><div class="tr"><i style="width:${m[i]}%;background:var(--s${i+1})"></i></div><b>${m[i]}%</b></div>`).join('');
+  const rows=ord().slice().reverse().filter(i=>m[i]>0).sort((a,b)=>m[b]-m[a]).map(i=>`<div class="srow"><span>${esc(C.skillAreas[i])}</span><div class="tr"><i style="width:${m[i]}%;background:var(--s${i+1})"></i></div><b>${m[i]}%</b></div>`).join('');
   const cl=(j.clients||[]).length?`<div class="chipz">${j.clients.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'<p style="margin:8px 0 0;color:var(--mute)">No named clients for this role.</p>';
   $('rpanel').innerHTML=`<div><h4>${esc(j.company)}</h4><p class="sub">${esc(j.role)} · ${esc(j.dates)}</p>${rows}<p style="margin:12px 0 0;color:var(--mute);font-size:13px">${esc(C.skillNote||'')}</p></div><div><h4 style="font-size:17px">Clients</h4>${cl}<h4 style="font-size:17px;margin-top:18px">Highlights</h4><ul style="margin:8px 0 0;padding-left:18px;font-size:15px">${(j.points||[]).slice(0,3).map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ul></div>`;
 };
@@ -488,17 +488,23 @@ $('bars').addEventListener('mouseleave',()=>cc(null));
 addEventListener('scroll',()=>cc(null),{passive:true});
 const edh=()=>{$('editbtn').hidden=location.hash!=='#edit'};edh();addEventListener('hashchange',edh);
 const msg=t=>$('edmsg').textContent=t;
-$('editbtn').addEventListener('click',()=>{$('edt').value=JSON.stringify(C,null,2);msg('');$('ed').classList.add('on')});
+$('editbtn').addEventListener('click',()=>{$('edt').value=JSON.stringify(C,null,2);const w=issues(C);msg(w.length?'Content problems: '+w.join('; ')+'.':'');$('ed').classList.add('on')});
 $('apply').addEventListener('click',()=>{try{const n=JSON.parse($('edt').value);C=n;build();try{localStorage.setItem('cvDraft',$('edt').value);localStorage.setItem('cvBase',JSON.stringify(PUB))}catch(e){}msg('Applied on this page. Copy it to publish.')}catch(e){msg('Not applied: '+e.message+'. Check commas and quotes near that spot.')}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('edt').value);msg('Copied.')}catch(e){$('edt').select();msg('Press Ctrl+C to copy the selected text.')}});
 $('reset').addEventListener('click',()=>{C=structuredClone(PUB);try{localStorage.removeItem('cvDraft')}catch(e){}$('edt').value=JSON.stringify(C,null,2);build();msg('Back to the published text.')});
 
+const issues=c=>{const w=[],A=c.skillAreas||[],K=c.cases||{};
+  if(A.length>8)w.push(`skillAreas has ${A.length} entries; the charts have colours for 8`);
+  if(c.skillShort&&c.skillShort.length!==A.length)w.push(`skillShort has ${c.skillShort.length} labels but skillAreas has ${A.length}; full names are used instead`);
+  (c.jobs||[]).forEach(j=>{(j.cases||[]).forEach(k=>{if(!K[k])w.push(`${j.id}: case "${k}" is not one of ${Object.keys(K).join(', ')}`)});
+    (j.skills||[]).forEach(x=>{if(!A.includes(x[0]))w.push(`${j.id}: skill "${x[0]}" is not in skillAreas, so it shows as 0`)})});return w};
 const REPO='kamblesameer/interact_profile',API=`https://api.github.com/repos/${REPO}/contents/content.json`;
 try{const t=sessionStorage.getItem('cvTok');if(t){$('tok').value=t;$('keep').checked=true}}catch(e){}
 $('forget').addEventListener('click',()=>{$('tok').value='';$('keep').checked=false;try{sessionStorage.removeItem('cvTok')}catch(e){}msg('Token forgotten.')});
 $('pub').addEventListener('click',async()=>{const t=$('tok').value.trim();if(!t)return msg('Enter your token first.');
   let n;try{n=JSON.parse($('edt').value)}catch(e){return msg('Not published: '+e.message+'. Check commas and quotes near that spot.')}
   if(!n||typeof n!=='object'||Array.isArray(n)||!n.name)return msg('Not published: the content must be an object with a "name".');
+  const w=issues(n);if(w.length)return msg('Not published. Fix first: '+w.join('; ')+'.');
   try{$('keep').checked?sessionStorage.setItem('cvTok',t):sessionStorage.removeItem('cvTok')}catch(e){}
   const H={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};$('pub').disabled=true;msg('Publishing...');
   try{let r=await fetch(API+'?ref=main',{headers:H,cache:'no-store'});if(!r.ok)throw Error(r.status===401?'token rejected (expired or wrong)':r.status===404?'token has no access to this repository':'GitHub said '+r.status);
@@ -511,7 +517,7 @@ $('pub').addEventListener('click',async()=>{const t=$('tok').value.trim();if(!t)
     msg('Published. The live site updates in about a minute.')}
   catch(e){msg('Not published: '+e.message+'.')}finally{$('pub').disabled=false}});
 
-fetch('content.json').then(r=>r.json()).then(j=>{PUB=j;let d=null;try{if(localStorage.getItem('cvBase')===JSON.stringify(j))d=JSON.parse(localStorage.getItem('cvDraft')||'null');else{localStorage.removeItem('cvDraft');localStorage.removeItem('cvBase')}}catch(e){}C=d||structuredClone(j);build()}).catch(()=>{$('hint').textContent='Could not load content.json'});
+fetch('content.json').then(r=>r.json()).then(j=>{PUB=j;let d=null;try{if(localStorage.getItem('cvBase')===JSON.stringify(j))d=JSON.parse(localStorage.getItem('cvDraft')||'null');else{localStorage.removeItem('cvDraft');localStorage.removeItem('cvBase')}}catch(e){}C=d||structuredClone(j);const w=issues(C);if(w.length)console.warn('content.json:',w);build()}).catch(e=>{console.error(e);$('hint').textContent='Could not show the CV: '+e.message});
 }
 </script>
 </body>
