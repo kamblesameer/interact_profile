@@ -225,7 +225,7 @@
       "skills": [
         [
           "Release & delivery",
-          40
+          35
         ],
         [
           "Team leadership & people",
@@ -238,6 +238,10 @@
         [
           "Program governance & transformation",
           25
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": [
@@ -270,7 +274,7 @@
       "skills": [
         [
           "Program governance & transformation",
-          40
+          35
         ],
         [
           "Team leadership & people",
@@ -283,6 +287,10 @@
         [
           "Release & delivery",
           20
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": [
@@ -313,7 +321,7 @@
       "skills": [
         [
           "Program governance & transformation",
-          30
+          25
         ],
         [
           "AI-enabled delivery",
@@ -330,6 +338,10 @@
         [
           "Team leadership & people",
           10
+        ],
+        [
+          "Early impact analysis and mitigation plan",
+          5
         ]
       ],
       "clients": []
