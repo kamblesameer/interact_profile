@@ -77,6 +77,8 @@ button.panel:hover{border-color:var(--acc)}
 #deck{display:flex;align-items:flex-start;gap:12px;overflow-y:hidden;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none}
 .dc{flex:0 0 88%;scroll-snap-align:center;border:3px solid var(--line);padding:20px;background:var(--bg)}
 .dc.ai{border-color:var(--ai);background:var(--aibg)}
+.dc{will-change:transform,opacity}.dc.on>*{animation:mup .45s ease-out both}.dc.on>*:nth-child(2){animation-delay:.06s}.dc.on>*:nth-child(3){animation-delay:.12s}.dc.on>*:nth-child(n+4){animation-delay:.18s}
+@keyframes mup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .dc .panel{transform:none;border:0;padding:0;background:none}
 .dc small{display:block;color:var(--acc);font-weight:700;margin-bottom:6px}.dc.ai small{color:var(--ai)}
 .dc h3{font-size:26px}.dc>p{margin:8px 0 0;color:var(--mute)}
@@ -432,12 +434,13 @@ const mbuild=()=>{
     const pts=s.ai?aiItems().map(a=>`<li><b>${esc(a.title)}</b></li>`).join(''):s.pts.map(t=>`<li>${esc(t)}</li>`).join('');
     const cl=s.job&&(s.job.clients||[]).length?`<div class="chipz">${s.job.clients.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
     return `<div class="dc${s.ai?' ai':''}"><small>${esc(s.tag)}</small><h3>${esc(s.title)}</h3><p>${esc(s.sum)}</p><ul>${pts}</ul>${cl}${cs}${s.ai?'<button class="cb" data-go="ai">Read the AI work</button>':''}</div>`}).join('');
-  mpos();
+  mpos();requestAnimationFrame(mfx);
 };
 const mi=()=>{const d=$('deck'),w=d.firstElementChild?d.firstElementChild.offsetWidth+12:1;return Math.round(d.scrollLeft/w)};
 const mpos=()=>{const i=mi();$('mpos').textContent=(i+1)+' of '+stations.length;document.querySelectorAll('#mrail button').forEach((b,k)=>{b.setAttribute('aria-current',k===i);if(k===i)$('mrail').scrollTo({left:b.offsetLeft-16,behavior:reduce?'auto':'smooth'})});const c=$('deck').children[i];if(c)$('deck').style.height=(c.offsetHeight+12)+'px'};
 const mgo=i=>{const c=$('deck').children[Math.max(0,Math.min(stations.length-1,i))];if(c)$('deck').scrollTo({left:c.offsetLeft-16,behavior:reduce?'auto':'smooth'})};
-let mt=0;$('deck').addEventListener('scroll',()=>{clearTimeout(mt);mt=setTimeout(mpos,80)},{passive:true});
+const mfx=()=>{if(reduce)return;const d=$('deck'),c=d.scrollLeft+d.clientWidth/2;for(const el of d.children){const o=Math.max(-1,Math.min(1,(el.offsetLeft+el.offsetWidth/2-c)/el.offsetWidth));el.style.transform=`perspective(900px) rotateY(${-o*28}deg) scale(${1-Math.abs(o)*.1})`;el.style.opacity=1-Math.abs(o)*.45;el.classList.toggle('on',Math.abs(o)<.5)}};
+let mt=0;$('deck').addEventListener('scroll',()=>{requestAnimationFrame(mfx);clearTimeout(mt);mt=setTimeout(mpos,80)},{passive:true});
 $('mrail').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mgo(+b.dataset.m)});
 $('mprev').addEventListener('click',()=>mgo(mi()-1));$('mnext').addEventListener('click',()=>mgo(mi()+1));
 $('deck').addEventListener('click',e=>{
